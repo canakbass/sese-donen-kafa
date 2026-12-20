@@ -102,8 +102,9 @@ md("## 1. Önce tahmin (eğitimden ÖNCE, tarihli)\n\nAşağıdaki tahminleri he
 md("""
 ## 2. Düzenek: fotoğraflar, bağlantı şeması, sınıflar, kayıt protokolü
 
-**Malzemeler:** Arduino Uno, 2 × KY-038 ses modülü (aralarında yaklaşık 4 cm), SG90 servo (kafayı çevirir),
-LED + 220 Ω direnç. Telefon tarafında Phyphox.
+**Malzemeler:** Arduino Uno, 2 × KY-038 ses modülü, SG90 servo (kafayı çevirir), LED + 220 Ω direnç.
+Telefon tarafında Phyphox. Mikrofonlar servonun üstündeki köpük kafanın iki yanında, yanlara bakıyor; aralarındaki
+uzaklık 4 cm (cetvelle ölçüldü) ve arada köpük bir blok var.
 
 | Parça | Ucu | Arduino |
 |---|---|---|
@@ -128,7 +129,7 @@ Mikrofonların dijital ucu (D0) kullanılmadı: yalnız "eşik geçildi mi" bilg
 """)
 kod(r"""
 foto("foto_kurulum*", "Kurulumun tamamı")
-foto("foto_baglanti*", "Bağlantılar")
+foto("foto_kafa*", "Kafa: iki mikrofon, servo, LED")
 foto("foto_mikrofon*", "Mikrofon aralığı")
 """)
 
@@ -344,8 +345,10 @@ md("""
   `gecikme_us` ise sağdan gelen seslerde -300 µs civarında. Yani bu sayı saf varış süresi değil: iki modülün farklı
   kazancı ve oda yankısı ilintinin tepesini kaydırıyor. Yine de her yön için tutarlı olduğundan model onu bir ipucu
   olarak kullanabiliyor.
-- **Şiddet farkı tek başına zayıf.** 4 cm'de iki mikrofona gelen sesin gücü neredeyse aynı (arada kafa gibi bir engel
-  yok). Üstelik iki modülün hassasiyeti farklı, bu da gerçek farkın üstüne sabit bir fark ekliyor.
+- **Şiddet farkı tek başına zayıf.** Mikrofonlar yanlara bakıyor ve aralarında köpük bir blok var; yine de 4 cm'lik
+  küçük bir kafada ses köpüğün etrafından dolaşıyor, iki mikrofona gelen güç çok az farklı oluyor. Tablo bunu
+  gösteriyor: soldan gelen seste sol mikrofon ~5 dB önde, ama ön ve sağ arasında fark neredeyse yok. Üstelik iki
+  modülün hassasiyeti farklı, bu da gerçek farkın üstüne sabit bir fark ekliyor.
 - **Bir mikrofon çıkınca** yön %43'e iniyor (şans %33): telefonla gördüğümüz durumun benzeri. Kalan küçük fark
   büyük ihtimalle kayıt koşullarından (her yönün ses seviyesi biraz farklı).
 - **Tür için ses biçimi yeterli.** Alkış ani bir patlama (tepesi ortalamasının çok üstünde), ıslık düz bir ton.

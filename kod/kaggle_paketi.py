@@ -7,10 +7,11 @@ import pandas as pd
 from ortak import KOK, SONUC, VERI, YAZILIM
 
 HEDEF = KOK / "kaggle"
+FOTO = {"devreler.jpeg": "foto_kurulum.jpg", "kafa yakından.jpeg": "foto_kafa.jpg", "cetvelli.jpeg": "foto_mikrofon_araligi.jpg"}
 
 BENIOKU = """# Sese dönen kafa: iki mikrofonla yön ve alkış/ıslık verisi
 
-Arduino Uno'ya bağlı iki KY-038 ses modülü (aralarında yaklaşık 4 cm) ve bir telefonla kaydedilmiş alkış ve ıslıklar.
+Arduino Uno'ya bağlı iki KY-038 ses modülü (aralarında 4 cm, yanlara bakıyor, arada köpük blok) ve bir telefonla kaydedilmiş alkış ve ıslıklar.
 Amaç: sesin soldan, önden ya da sağdan geldiğini ve alkış mı ıslık mı olduğunu küçük bir modelle bulup servoyu
 sesin yönüne döndürmek.
 
@@ -23,6 +24,7 @@ sesin yönüne döndürmek.
 | `mikrofon_ayari.csv` | Kayıttan önceki hassasiyet ayarı ölçümleri |
 | `saha_*.csv` | Model karttayken yapılan yeni denemeler |
 | `parite_10_ornek.csv` | Aynı 10 örnekte Python ve Arduino kararı |
+| `foto_*.jpg` | Düzeneğin fotoğrafları |
 | `kafa.ino`, `ozellik.h`, `model.h` | Arduino yazılımı, öznitelik hesabı ve eğitilmiş model |
 
 Arduino kaydı: 5 tur × 3 yön × (5 alkış + 5 ıslık) = 150 ses; 1., 3. ve 5. tur 100 cm, 2. ve 4. tur 50 cm.
@@ -58,6 +60,9 @@ def main():
         shutil.copy(s, HEDEF)
     if not sahalar:
         eksik.append("saha_*.csv")
+    for kaynak, ad in FOTO.items():                    # konum/telefon bilgisi yok (kontrol edildi)
+        if (KOK / "foto" / kaynak).exists():
+            shutil.copy(KOK / "foto" / kaynak, HEDEF / ad)
     for s in YAZILIM.iterdir():
         shutil.copy(s, HEDEF)
     (HEDEF / "README.md").write_text(BENIOKU)
