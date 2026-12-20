@@ -483,8 +483,8 @@ md("""
 **İş bölümü:** Proje tek kişilik; düzeneği kurma, telefon ve Arduino kayıtları, mikrofon ayarı, saha testi ve elle
 tahmin bana ait.
 
-**Yapay zekâ kullanımı:** Bir yapay zekâ asistanını Arduino ve Python kodlarının yazımında, hata ayıklamada, defterin
-düzenlenmesinde ve elle tahmin sayfasındaki ara hesapların hazırlanmasında yardımcı olarak kullandım.
+**Yapay zekâ kullanımı:** Bir yapay zekâ asistanını Arduino ve Python kodlarının yazımında, hata ayıklamada ve defterin
+düzenlenmesinde yardımcı olarak kullandım.
 """)
 
 # ---------------------------------------------------------------- ozet
