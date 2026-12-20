@@ -25,7 +25,7 @@ once = once.replace("## 1. Önce tahmin (eğitimden ÖNCE)\n", "").strip()
 # ---------------------------------------------------------------- baslik
 md("""
 # Proje 10 - Sese dönen kafa
-Grup: [Ad Soyad (No)]         Veri seti: https://www.kaggle.com/datasets/canakbasss/sese-donen-kafa
+Grup: Hayrettin Can Akbaş         Veri seti: https://www.kaggle.com/datasets/canakbasss/sese-donen-kafa
 
 İki KY-038 ses modülü sesin soldan, önden ya da sağdan geldiğini ve alkış mı ıslık mı olduğunu buluyor.
 Model Arduino Uno'nun içinde çalışıyor: servo kafayı sesin yönüne çeviriyor, ıslıkta LED ayrıca yanıp sönüyor.
@@ -480,9 +480,8 @@ md("""
 **İş bölümü:** Proje tek kişilik; düzeneği kurma, telefon ve Arduino kayıtları, mikrofon ayarı, saha testi ve elle
 tahmin bana ait.
 
-**Yapay zekâ kullanımı:** [Araç adı] kullandım: Arduino yazılımının, Python kayıt/eğitim betiklerinin ve bu defterin
-yazımında, hataların ayıklanmasında ve elle tahmin sayfasındaki ara değerlerin hazırlanmasında. Ölçümleri, kayıtları,
-düzeneği ve önce-tahminleri kendim yaptım; elle tahmin sayfasını kendi elimle yazdım.
+**Yapay zekâ kullanımı:** Bir yapay zekâ asistanını Arduino ve Python kodlarının yazımında, hata ayıklamada, defterin
+düzenlenmesinde ve elle tahmin sayfasındaki ara hesapların hazırlanmasında yardımcı olarak kullandım.
 """)
 
 # ---------------------------------------------------------------- ozet
