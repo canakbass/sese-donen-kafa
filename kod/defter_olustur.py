@@ -73,10 +73,10 @@ def matris_ciz(ax, y, t, adlar, baslik):
     ax.set_xticks(range(len(adlar)), adlar); ax.set_yticks(range(len(adlar)), adlar)
     ax.set_xlabel("tahmin"); ax.set_ylabel("gerçek"); ax.set_title(baslik, fontsize=10)
 
-def foto(ad, aciklama):
+def foto(ad, aciklama, genislik=520):
     yol = glob.glob(f"{VERI}/{ad}")
     if yol:
-        display(Image(filename=yol[0], width=520))
+        display(Image(filename=yol[0], width=genislik))
     else:
         display(Markdown(f"*({aciklama}: fotoğraf veri setine eklenecek)*"))
 print("veri:", VERI, "| Arduino:", len(ard), "ses | saha:", len(saha), "deneme")
@@ -405,7 +405,7 @@ Okuma: saha testinin 17. denemesi, önden alkış. Kart seri porttan "ön, alkı
 4. Tür ağacında iki düğümden geçildi: tepe_faktor 19,04 > 3,89 ve > 4,28 → alkış.
 """)
 kod(r"""
-foto("foto_elle_tahmin*", "El yazısı sayfa")
+foto("foto_elle_tahmin*", "El yazısı sayfa", genislik=900)
 x = saha[saha.deneme == 17][OZELLIK].astype(float).to_numpy()[0]
 s = (x - ORT) / SAP; z = W1 @ s + B1
 print("ölçekli girdi s:", np.round(s, 3))
