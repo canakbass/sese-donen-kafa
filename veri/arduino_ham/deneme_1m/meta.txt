@@ -1,0 +1,8 @@
+oturum=deneme_1m
+baslangic=2026-12-12 16:56:41
+ornek_cifti=107776
+cift_us=160.00
+canli_olay_sayisi=9
+bozuk_cerceve=0
+kayip_cerceve=0
+yazilim=arduino/kafa_kayit (r)

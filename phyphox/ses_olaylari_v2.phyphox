@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phyphox version="1.17" locale="tr">
+  <title>Ses Olaylari v2</title>
+  <category>Proje 10</category>
+  <icon format="string">SO</icon>
+  <description>v2: siddet/tepe/sifir gecisi bosluksuz (tum ses), FFT son 2048 ornek. Her dongu icin zaman, RMS, tepe, zirve frekansi ve sifir gecis sayisini kaydeder.
+Sese donen kafa projesi: telefonla kesif deneyi. Alkis ve islik olaylarini ayni oturumda hem siddet hem frekans olarak kaydetmek icin.</description>
+
+  <data-containers>
+    <!-- ham ses: onceki donguden beri gelen ornekler (bosluksuz; 8192 = 170 ms'ye kadar) -->
+    <container size="8192">recording</container>
+    <container size="1">rate</container>
+
+    <!-- ara hesaplar (her dongude yeniden yazilir) -->
+    <container size="1">n</container>
+    <container size="8192">sq</container>
+    <container size="1">ms</container>
+    <container size="8192">absrec</container>
+    <container size="2048">win</container>
+    <container size="1">m</container>
+    <container size="2048">re</container>
+    <container size="2048">im</container>
+    <container size="2048">re2</container>
+    <container size="2048">im2</container>
+    <container size="2048">mag</container>
+    <container size="1">half</container>
+    <container size="2048">maghalf</container>
+    <container size="1">pos</container>
+    <container size="1">df</container>
+    <container size="1">nm1</container>
+    <container size="8192">a</container>
+    <container size="8192">b</container>
+    <container size="8192">prod</container>
+    <container size="8192">neg</container>
+
+    <!-- gecmis (disa aktarilan zaman serileri, ~25 satir/s, en fazla ~20 dk) -->
+    <container size="30000">t_hist</container>
+    <container size="30000">n_hist</container>
+    <container size="30000">rms_hist</container>
+    <container size="30000">pk_hist</container>
+    <container size="30000">fpk_hist</container>
+    <container size="30000">zc_hist</container>
+  </data-containers>
+
+  <input>
+    <audio rate="48000">
+      <output component="out">recording</output>
+      <output component="rate">rate</output>
+    </audio>
+  </input>
+
+  <analysis sleep="0.04" requireFill="recording" requireFillThreshold="1024">
+    <!-- zaman -->
+    <timer>
+      <output as="out" append="true">t_hist</output>
+    </timer>
+
+    <!-- pencere uzunlugu n -->
+    <count>
+      <input as="buffer" keep="true">recording</input>
+      <output as="count">n</output>
+    </count>
+    <count>
+      <input as="buffer" keep="true">recording</input>
+      <output as="count" append="true">n_hist</output>
+    </count>
+
+    <!-- RMS = sqrt(ortalama(x^2)) -->
+    <multiply>
+      <input as="factor" keep="true">recording</input>
+      <input as="factor" keep="true">recording</input>
+      <output as="product">sq</output>
+    </multiply>
+    <average>
+      <input as="buffer">sq</input>
+      <output as="average">ms</output>
+    </average>
+    <power>
+      <input as="base">ms</input>
+      <input as="exponent" type="value">0.5</input>
+      <output as="power" append="true">rms_hist</output>
+    </power>
+
+    <!-- tepe = max |x| -->
+    <abs>
+      <input as="value" keep="true">recording</input>
+      <output as="abs">absrec</output>
+    </abs>
+    <max>
+      <input as="y">absrec</input>
+      <output as="max" append="true">pk_hist</output>
+    </max>
+
+    <!-- zirve frekansi: pencerenin ilk 2048 orneginde |FFT|^2'nin ilk yarisindaki en buyuk bin * (rate / m) -->
+    <subrange>
+      <input as="from" type="value">0</input>
+      <input as="length" type="value">2048</input>
+      <input as="in" keep="true">recording</input>
+      <output as="out">win</output>
+    </subrange>
+    <count>
+      <input as="buffer" keep="true">win</input>
+      <output as="count">m</output>
+    </count>
+    <fft>
+      <input as="re" keep="true">win</input>
+      <output as="re">re</output>
+      <output as="im">im</output>
+    </fft>
+    <multiply>
+      <input as="factor" keep="true">re</input>
+      <input as="factor" keep="true">re</input>
+      <output as="product">re2</output>
+    </multiply>
+    <multiply>
+      <input as="factor" keep="true">im</input>
+      <input as="factor" keep="true">im</input>
+      <output as="product">im2</output>
+    </multiply>
+    <add>
+      <input as="summand">re2</input>
+      <input as="summand">im2</input>
+      <output as="sum">mag</output>
+    </add>
+    <divide>
+      <input as="dividend" keep="true">m</input>
+      <input as="divisor" type="value">2</input>
+      <output as="quotient">half</output>
+    </divide>
+    <subrange>
+      <input as="from" type="value">0</input>
+      <input as="length">half</input>
+      <input as="in">mag</input>
+      <output as="out">maghalf</output>
+    </subrange>
+    <max>
+      <input as="y">maghalf</input>
+      <output as="position">pos</output>
+    </max>
+    <divide>
+      <input as="dividend" keep="true">rate</input>
+      <input as="divisor" keep="true">m</input>
+      <output as="quotient">df</output>
+    </divide>
+    <multiply>
+      <input as="factor">pos</input>
+      <input as="factor">df</input>
+      <output as="product" append="true">fpk_hist</output>
+    </multiply>
+
+    <!-- sifir gecis sayisi: x[i]*x[i+1] < 0 olan cift sayisi -->
+    <subtract>
+      <input as="minuend" keep="true">n</input>
+      <input as="subtrahend" type="value">1</input>
+      <output as="difference">nm1</output>
+    </subtract>
+    <subrange>
+      <input as="from" type="value">0</input>
+      <input as="length">nm1</input>
+      <input as="in" keep="true">recording</input>
+      <output as="out">a</output>
+    </subrange>
+    <subrange>
+      <input as="from" type="value">1</input>
+      <input as="in" keep="true">recording</input>
+      <output as="out">b</output>
+    </subrange>
+    <multiply>
+      <input as="factor">a</input>
+      <input as="factor">b</input>
+      <output as="product">prod</output>
+    </multiply>
+    <rangefilter>
+      <input as="in">prod</input>
+      <input as="min" type="value">-1000000</input>
+      <input as="max" type="value">-0.000000000001</input>
+      <output as="out">neg</output>
+    </rangefilter>
+    <count>
+      <input as="buffer">neg</input>
+      <output as="count" append="true">zc_hist</output>
+    </count>
+  </analysis>
+
+  <views>
+    <view label="Olaylar">
+      <graph label="Ses siddeti (RMS)" labelX="t" unitX="s" labelY="RMS" partialUpdate="true">
+        <input axis="x">t_hist</input>
+        <input axis="y">rms_hist</input>
+      </graph>
+      <graph label="Zirve frekansi" labelX="t" unitX="s" labelY="f" unitY="Hz" partialUpdate="true">
+        <input axis="x">t_hist</input>
+        <input axis="y">fpk_hist</input>
+      </graph>
+      <graph label="Sifir gecis sayisi" labelX="t" unitX="s" labelY="sayi" partialUpdate="true">
+        <input axis="x">t_hist</input>
+        <input axis="y">zc_hist</input>
+      </graph>
+    </view>
+  </views>
+
+  <export>
+    <set name="Olaylar">
+      <data name="t (s)">t_hist</data>
+      <data name="n">n_hist</data>
+      <data name="rms">rms_hist</data>
+      <data name="tepe">pk_hist</data>
+      <data name="zirve_frekans (Hz)">fpk_hist</data>
+      <data name="sifir_gecis">zc_hist</data>
+    </set>
+  </export>
+</phyphox>

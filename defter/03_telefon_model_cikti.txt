@@ -1,0 +1,40 @@
+120 olay | tur: {'alkis': 60, 'islik': 60} | yon: {'on': 43, 'sol': 39, 'sag': 38}
+
+TUR  [ortak oznitelikler]  dogruluk = 1.000
+              tahmin_alkis  tahmin_islik
+gercek_alkis            60             0
+gercek_islik             0            60
+onem: {'tepe_faktor': 1.0}
+|--- tepe_faktor <= 6.6
+|   |--- class: islik
+|--- tepe_faktor >  6.6
+|   |--- class: alkis
+
+
+TUR  [ortak + FFT]  dogruluk = 1.000
+              tahmin_alkis  tahmin_islik
+gercek_alkis            60             0
+gercek_islik             0            60
+onem: {'tepe_faktor': 1.0}
+|--- tepe_faktor <= 6.6
+|   |--- class: islik
+|--- tepe_faktor >  6.6
+|   |--- class: alkis
+
+
+YON  [ortak oznitelikler]  dogruluk = 0.392  (sans = 0.358)
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          13         20           6
+gercek_on           17         15          11
+gercek_sag           8         11          19
+onem: {'ort_seviye_db': 0.47, 'zcr_hz': 0.288, 'sure_ms': 0.242}
+
+YON  [ortak + FFT]  dogruluk = 0.417  (sans = 0.358)
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          14         20           5
+gercek_on           16         20           7
+gercek_sag          12         10          16
+onem: {'ort_seviye_db': 0.368, 'fft_frek_std': 0.229, 'sure_ms': 0.198, 'tepe_faktor': 0.14, 'fft_frek_hz': 0.065}
+
+YON  alkis ile egit -> islik test: dogruluk = 0.383
+YON  islik ile egit -> alkis test: dogruluk = 0.383

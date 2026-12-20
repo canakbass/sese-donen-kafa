@@ -1,0 +1,77 @@
+1_sol_alkis    taban=  0.4 dB  olay=24
+3_sag_alkis    taban=  1.8 dB  olay=30
+5_on_alkis     taban=  0.6 dB  olay=25
+
+79 alkis olayi | yon: {'sag': 30, 'on': 25, 'sol': 24} | sans (en kalabalik sinif) = 0.380
+varis_us bos olan olay: 72 / 79, tepe_varis_us bos: 11
+
+== KARAR AGACI (derinlik 3) ==
+[ORTAK (tek mikrofon gibi)]  dogruluk = 0.468
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          15          1           8
+gercek_on           12          4           9
+gercek_sag           6          6          18
+onem: {'tepe_faktor': 0.425, 'seviye_db': 0.313, 'zcr_hz': 0.262} 
+
+[IKI MIKROFON]  dogruluk = 0.722
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          22          0           2
+gercek_on            2         14           9
+gercek_sag           1          8          21
+onem: {'fark_db': 0.807, 'tepe_varis_us': 0.149, 'varis_us': 0.044} 
+
+[ORTAK + IKI MIKROFON]  dogruluk = 0.709
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          21          1           2
+gercek_on            2         14           9
+gercek_sag           2          7          21
+onem: {'fark_db': 0.783, 'tepe_faktor': 0.13, 'varis_us': 0.044, 'tepe_varis_us': 0.043} 
+
+== HER OZNITELIK TEK BASINA (agac, derinlik 3) ==
+  fark_db         0.772
+  pk_fark_db      0.671
+  tepe_varis_us   0.582
+  zcr_hz          0.494
+  tepe_faktor     0.430
+  seviye_db       0.418
+  varis_us        0.418
+  ort_seviye_db   0.405
+  sure_ms         0.342
+
+== TUM VERIYLE EGITILMIS AGAC (Arduino'ya gomulecek aday) ==
+|--- fark_db <= 8.1
+|   |--- fark_db <= 4.3
+|   |   |--- class: sag
+|   |--- fark_db >  4.3
+|   |   |--- tepe_faktor <= 7.2
+|   |   |   |--- class: on
+|   |   |--- tepe_faktor >  7.2
+|   |   |   |--- class: sag
+|--- fark_db >  8.1
+|   |--- tepe_varis_us <= -530.0
+|   |   |--- class: sag
+|   |--- tepe_varis_us >  -530.0
+|   |   |--- varis_us <= inf
+|   |   |   |--- class: on
+|   |   |--- varis_us >  inf
+|   |   |   |--- class: sol
+
+== IKINCI YONTEM: KUCUK SINIR AGI (MLP 8 gizli noron), ayni katlar ==
+[ORTAK]  dogruluk = 0.582
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          15          6           3
+gercek_on            6         11           8
+gercek_sag           3          7          20 
+
+[ORTAK + IKI MIKROFON]  dogruluk = 0.785
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          20          3           1
+gercek_on            3         18           4
+gercek_sag           0          6          24 
+
+== TELEFON, YALNIZ ALKIS OLAYLARI (ayni test, adil karsilastirma) ==
+telefon alkis, ORTAK: dogruluk = 0.417 (60 olay, sans 0.333)
+            tahmin_sol  tahmin_on  tahmin_sag
+gercek_sol          12          6           2
+gercek_on            5          8           7
+gercek_sag           5         10           5

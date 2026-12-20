@@ -1,0 +1,56 @@
+
+150 ses, 5 tur | yön: {'sol': 50, 'on': 50, 'sag': 50} | tür: {'alkis': 75, 'islik': 75}
+
+================ YÖN  (şans: %33) ================
+
+agac: görülmemiş turda doğruluk %80.0
+            sol  on  sag
+gerçek sol   34   8    8
+gerçek on     1  45    4
+gerçek sag    3   6   41
+
+sinir_agi: görülmemiş turda doğruluk %84.0
+            sol  on  sag
+gerçek sol   44   5    1
+gerçek on     3  43    4
+gerçek sag    4   7   39
+
+Seçilen: sinir_agi  ayar: {'mlpclassifier__alpha': 0.1}
+
+Hangi bilgi işe yarıyor? (aynı yöntem, aynı doğrulama)
+  şiddet farkı  yalnız bu: % 47.3    bu çıkarılınca: % 81.3
+  zaman farkı   yalnız bu: % 84.0    bu çıkarılınca: % 67.3
+  ses biçimi    yalnız bu: % 42.7    bu çıkarılınca: % 82.7
+
+================ TÜR  (şans: %50) ================
+
+agac: görülmemiş turda doğruluk %98.7
+              alkis  islik
+gerçek alkis     74      1
+gerçek islik      1     74
+
+sinir_agi: görülmemiş turda doğruluk %96.0
+              alkis  islik
+gerçek alkis     70      5
+gerçek islik      1     74
+
+Seçilen: agac  ayar: {'max_depth': 2, 'min_samples_leaf': 2}
+
+Hangi bilgi işe yarıyor? (aynı yöntem, aynı doğrulama)
+  şiddet farkı  yalnız bu: % 65.3    bu çıkarılınca: % 98.7
+  zaman farkı   yalnız bu: % 80.0    bu çıkarılınca: % 98.7
+  ses biçimi    yalnız bu: % 98.7    bu çıkarılınca: % 78.0
+
+Ağaç:
+|--- tepe_faktor <= 3.89
+|   |--- class: islik
+|--- tepe_faktor >  3.89
+|   |--- tepe_faktor <= 4.28
+|   |   |--- class: alkis
+|   |--- tepe_faktor >  4.28
+|   |   |--- class: alkis
+
+
+================ TELEFON MODELİ -> ARDUINO VERİSİ ================
+  yon: telefonda %39.2  ->  Arduino verisinde %32.7
+  tur: telefonda %100.0  ->  Arduino verisinde %92.0

@@ -1,0 +1,7 @@
+oturum=deneme_3
+baslangic=2026-12-12 15:11:55
+blok=982
+canli_olay_sayisi=4
+bozuk_paket=0
+kayip_blok=0
+yazilim=arduino/kafa_kayit

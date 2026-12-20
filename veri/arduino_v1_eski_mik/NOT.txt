@@ -1,0 +1,3 @@
+Ilk mikrofon cifti ile alinan alkis oturumlari (12 Aralik 2026, 15:59-16:02).
+Sag mikrofon ~6 dB az duyarli; on/sag ayrimi ~2 dB. Saha testi (kafa_don, ilk 20 ms):
+%52 (11/21) -> veri/saha/saha_*.csv. Ardindan iki KY-038 de degistirildi.

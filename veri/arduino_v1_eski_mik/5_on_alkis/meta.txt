@@ -1,0 +1,7 @@
+oturum=5_on_alkis
+baslangic=2026-12-12 16:00:36
+blok=4760
+canli_olay_sayisi=25
+bozuk_paket=0
+kayip_blok=0
+yazilim=arduino/kafa_kayit

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+kaggle/
+# telefonun cihaz bilgisi: depoya girmez
+veri/**/meta/
+veri/**/*.zip

@@ -1,0 +1,64 @@
+{
+ "tarih": "2026-12-20 13:24",
+ "ses": 150,
+ "turlar": 5,
+ "yon": {
+  "dogruluk": {
+   "agac": 0.8,
+   "sinir_agi": 0.84
+  },
+  "secilen": "sinir_agi",
+  "ayar": {
+   "mlpclassifier__alpha": 0.1
+  },
+  "grup_cikarma": {
+   "şiddet farkı": {
+    "yalniz": 0.47333333333333333,
+    "cikarinca": 0.8133333333333334
+   },
+   "zaman farkı": {
+    "yalniz": 0.84,
+    "cikarinca": 0.6733333333333333
+   },
+   "ses biçimi": {
+    "yalniz": 0.4266666666666667,
+    "cikarinca": 0.8266666666666667
+   }
+  },
+  "sans": 0.3333333333333333,
+  "telefon": {
+   "telefonda": 0.39166666666666666,
+   "arduinoda": 0.32666666666666666
+  }
+ },
+ "tur": {
+  "dogruluk": {
+   "agac": 0.9866666666666667,
+   "sinir_agi": 0.96
+  },
+  "secilen": "agac",
+  "ayar": {
+   "max_depth": 2,
+   "min_samples_leaf": 2
+  },
+  "grup_cikarma": {
+   "şiddet farkı": {
+    "yalniz": 0.6533333333333333,
+    "cikarinca": 0.9866666666666667
+   },
+   "zaman farkı": {
+    "yalniz": 0.8,
+    "cikarinca": 0.9866666666666667
+   },
+   "ses biçimi": {
+    "yalniz": 0.9866666666666667,
+    "cikarinca": 0.78
+   }
+  },
+  "sans": 0.5,
+  "telefon": {
+   "telefonda": 1.0,
+   "arduinoda": 0.92
+  }
+ }
+}
