@@ -111,8 +111,12 @@ uzaklık 4 cm (cetvelle ölçüldü) ve arada köpük bir blok var.
 | Sol mikrofon (KY-038) | A0 (analog çıkış) | A1 |
 | Sağ mikrofon (KY-038) | A0 (analog çıkış) | A0 |
 | Servo | sinyal | D10 |
+| Servo | + / − | 4 × AA pil (6 V) / GND, toprak Arduino ile ortak |
 | LED (+220 Ω) | anot | D6 |
-| Hepsi | + / − | 5V / GND |
+| Mikrofonlar | + / − | 5V / GND |
+
+Arduino USB'den (bilgisayar) besleniyor. Servo ayrı pilden besleniyor; böylece motor dönerken çektiği akım
+mikrofonların beslemesini oynatmıyor.
 
 Mikrofonların dijital ucu (D0) kullanılmadı: yalnız "eşik geçildi mi" bilgisini veriyor, ses gücünü ve biçimini vermiyor.
 
@@ -473,7 +477,8 @@ md("""
 - **Yanlış tetikleme:** Kapı çarpması, bir eşyanın düşmesi alkış sanılabilir. Kart en zayıf eğitim sesinden zayıf
   seslere karar vermiyor; ama güçlü ve ani her ses bir alkış gibi davranabilir. Kafa yalnız bakış yönünü değiştirdiği
   için yanlış kararın bedeli düşük; aynı yöntem bir kapıyı ya da makineyi çalıştırsaydı bu risk kabul edilemezdi.
-- **Güvenlik:** Düzenek 5 V ile çalışıyor; servo küçük ama döner parçaya parmak sıkışabilir.
+- **Güvenlik:** Düzenek düşük gerilimle çalışıyor (Arduino USB'den 5 V, servo 4 × AA pilden 6 V). Pillerin uçları
+  kısa devre yapmamalı; servo küçük ama döner parçaya parmak sıkışabilir.
 """)
 
 # ---------------------------------------------------------------- 11
