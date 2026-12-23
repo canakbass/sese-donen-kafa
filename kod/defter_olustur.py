@@ -102,7 +102,7 @@ md("## 1. Önce tahmin (eğitimden ÖNCE, tarihli)\n\nAşağıdaki tahminleri he
 md("""
 ## 2. Düzenek: fotoğraflar, bağlantı şeması, sınıflar, kayıt protokolü
 
-**Malzemeler:** Arduino Uno, 2 × KY-038 ses modülü, SG90 servo (kafayı çevirir), LED + 220 Ω direnç.
+**Malzemeler:** Arduino Uno, 2 × KY-038 ses modülü, MG90S servo (kafayı çevirir), LED + 220 Ω direnç.
 Telefon tarafında Phyphox. Mikrofonlar servonun üstündeki köpük kafanın iki yanında, yanlara bakıyor; aralarındaki
 uzaklık 4 cm (cetvelle ölçüldü) ve arada köpük bir blok var.
 
